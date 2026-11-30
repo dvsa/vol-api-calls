@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.6.0](https://github.com/dvsa/vol-api-calls/compare/v4.5.0...v4.6.0) (2026-11-30)
+
+
+### Features
+
+* bump up deps ([79cfb52](https://github.com/dvsa/vol-api-calls/commit/79cfb52a4d9f7392b5dea5e0f2968ca2d0d2191a))
+* bump up deps ([23f8b24](https://github.com/dvsa/vol-api-calls/commit/23f8b24aadce86ea10835c95029809883d619e79))
+
 ## [4.5.0](https://github.com/dvsa/vol-api-calls/compare/v4.4.2...v4.5.0) (2026-11-19)
 
 
