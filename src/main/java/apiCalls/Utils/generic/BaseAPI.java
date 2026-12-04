@@ -4,7 +4,7 @@ import activesupport.aws.s3.SecretsManager;
 import activesupport.system.Properties;
 import apiCalls.Utils.http.RestUtils;
 import apiCalls.actions.Token;
-import io.jsonwebtoken.Jwts;
+import com.auth0.jwt.JWT;
 import org.apache.hc.core5.http.HttpException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -12,7 +12,6 @@ import org.dvsa.testing.lib.url.api.ApiUrl;
 import org.dvsa.testing.lib.url.utils.EnvironmentType;
 
 import java.util.Date;
-import java.util.HashMap;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -43,28 +42,17 @@ public class BaseAPI extends Token {
 
     private boolean isTokenExpired(String token) {
         try {
-
-            String[] chunks = token.split("\\.");
-            if (chunks.length != 3) {
-                LOGGER.error("Invalid JWT format - expected 3 parts but got {}", chunks.length);
-                return true;
-            }
-            
-            String payload = new String(java.util.Base64.getUrlDecoder().decode(chunks[1]));
-            
-            com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
-            com.fasterxml.jackson.databind.JsonNode claims = mapper.readTree(payload);
-            
-            if (claims.has("exp")) {
-                long expTime = claims.get("exp").asLong() * 1000; // Convert from seconds to milliseconds
-                boolean expired = expTime < System.currentTimeMillis();
-                LOGGER.debug("Token expiration check: exp={}, current={}, expired={}", 
-                    new Date(expTime), new Date(), expired);
-                return expired;
-            } else {
+            Date expiresAt = JWT.decode(token).getExpiresAt();
+            if (expiresAt == null) {
                 LOGGER.warn("Token has no expiration claim, treating as expired");
                 return true;
             }
+
+            Date now = new Date();
+            boolean expired = expiresAt.before(now);
+            LOGGER.debug("Token expiration check: exp={}, current={}, expired={}",
+                    expiresAt, now, expired);
+            return expired;
         } catch (Exception e) {
             LOGGER.error("Error checking token expiration: {}", e.getMessage());
             return true;
