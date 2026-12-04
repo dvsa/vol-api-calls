@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.7.0](https://github.com/dvsa/vol-api-calls/compare/v4.6.0...v4.7.0) (2026-12-04)
+
+
+### Features
+
+* replace jjwt ([3dd91de](https://github.com/dvsa/vol-api-calls/commit/3dd91deff250e49842d16d5c50d682fb7d41c265))
+
 ## [4.6.0](https://github.com/dvsa/vol-api-calls/compare/v4.5.0...v4.6.0) (2026-11-30)
 
 
