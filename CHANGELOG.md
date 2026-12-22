@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.7.1](https://github.com/dvsa/vol-api-calls/compare/v4.7.0...v4.7.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* companies house ([d354bda](https://github.com/dvsa/vol-api-calls/commit/d354bda3b75c1a0a4ee7e0069c949e6d2e7b6e6c))
+
 ## [4.7.0](https://github.com/dvsa/vol-api-calls/compare/v4.6.0...v4.7.0) (2026-12-04)
 
 
