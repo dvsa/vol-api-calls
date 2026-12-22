@@ -17,6 +17,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
 
 public class CreateApplication extends BaseAPI{
     private static final Logger LOGGER = LogManager.getLogger(CreateApplication.class);
@@ -1181,8 +1182,31 @@ public class CreateApplication extends BaseAPI{
         apiResponse = RestUtils.post(addPerson, addPersonResource, apiHeaders.getApiHeader());
 
         Utils.checkHTTPStatusCode(apiResponse, HttpStatus.SC_CREATED);
+        var addDirectorResponse = apiResponse;
 
-        return apiResponse;
+        explainPeopleNotFromCompaniesHouse();
+
+        return addDirectorResponse;
+    }
+
+    /**
+     * Directors added via the API are not imported from Companies House, so when the Companies House people import
+     * is enabled the people section stays incomplete (and the application cannot be granted) until they are explained.
+     */
+    public synchronized void explainPeopleNotFromCompaniesHouse() throws HttpException {
+        var peopleResource = ApiUrl.build(env, String.format("application/%s/people/", getApplicationId())).toString();
+        var explanationRequired = retrieveAPIData(peopleResource, "companiesHouseExplanationRequired", "false", UUID.randomUUID().toString());
+        if (!Boolean.parseBoolean(explanationRequired)) {
+            return;
+        }
+
+        var explanationResource = ApiUrl.build(env, String.format("application/%s/people/companies-house-details/", getApplicationId())).toString();
+        var explanation = Map.<String, Object>of(
+                "id", getApplicationId(),
+                "details", "Directors added by the automated tests");
+        apiResponse = RestUtils.put(explanation, explanationResource, apiHeaders.getApiHeader());
+
+        Utils.checkHTTPStatusCode(apiResponse, HttpStatus.SC_OK);
     }
 
     public synchronized ValidatableResponse addOperatingCentre() throws HttpException {
