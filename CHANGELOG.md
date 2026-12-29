@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.7.2](https://github.com/dvsa/vol-api-calls/compare/v4.7.1...v4.7.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* bump ([80f9b5a](https://github.com/dvsa/vol-api-calls/commit/80f9b5aa71d2f5accbbe59f009b0ef6d3377f6aa))
+* bump ([8da946b](https://github.com/dvsa/vol-api-calls/commit/8da946b77583ba40f628f6eed519d04e53e2beee))
+
 ## [4.7.1](https://github.com/dvsa/vol-api-calls/compare/v4.7.0...v4.7.1) (2026-12-22)
 
 
